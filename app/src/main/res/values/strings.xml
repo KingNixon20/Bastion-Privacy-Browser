@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Bastion</string>
+    <string name="omnibox_hint">Search privately or enter URL…</string>
+    <string name="routing_on_device">On-Device Shield</string>
+    <string name="routing_custom_server">Custom Server</string>
+    <string name="burn_action">Burn</string>
+    <string name="burn_dialog_title">Burn Session Data?</string>
+    <string name="burn_dialog_message">Wipes all open tabs, cookies, web storage, cache, and local browsing history immediately.</string>
+    <string name="burn_confirm">Burn Everything</string>
+    <string name="burn_cancel">Cancel</string>
+    <string name="burn_completed_toast">Session burned. Zero traces left.</string>
+    <string name="shield_title">Privacy Shield</string>
+    <string name="vault_title">Local Vault</string>
+    <string name="settings_title">Privacy &amp; Routing</string>
+    <string name="tabs_title">Open Tabs</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_forward">Navigate forward</string>
+    <string name="cd_home">Vault home</string>
+    <string name="cd_tabs">Tab switcher</string>
+    <string name="cd_menu">Vault and settings</string>
+    <string name="cd_shield">Open privacy shield inspector</string>
+    <string name="cd_burn">Burn session data</string>
+    <string name="cd_reload">Reload page</string>
+    <string name="cd_stop">Stop loading</string>
+    <string name="cd_bookmark_toggle">Toggle bookmark</string>
+    <string name="cd_new_tab">New tab</string>
+    <string name="cd_close_tab">Close tab</string>
+</resources>

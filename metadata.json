@@ -1,0 +1,6 @@
+{
+  "name": "Bastion",
+  "description": "Zero-telemetry Chromium privacy browser with built-in ad blocking, hybrid self-hosted server routing, local-only storage, and one-tap Burn wipe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
