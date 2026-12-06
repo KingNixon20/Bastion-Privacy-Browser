@@ -2,6 +2,8 @@ name: Build and Release Android APK
 
 on:
   push:
+    tags:
+      - 'v*'
 
 permissions:
   contents: write
@@ -23,7 +25,7 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build release APK
+      - name: Build unsigned release APK
         run: ./gradlew assembleRelease
 
       - name: Extract version and tag name
@@ -38,7 +40,7 @@ jobs:
         id: apk
         run: |
           APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          NEW_NAME="app-v${{ steps.meta.outputs.version }}.apk"
+          NEW_NAME="app-v${{ steps.meta.outputs.version }}-unsigned.apk"
           cp "$APK_PATH" "$NEW_NAME"
           echo "file_path=$NEW_NAME" >> "$GITHUB_OUTPUT"
 
