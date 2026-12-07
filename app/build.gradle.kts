@@ -54,6 +54,11 @@ android {
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
     }
+    create("unsigned") {
+      initWith(getByName("release"))
+      signingConfig = null
+      matchingFallbacks += listOf("release")
+    }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
