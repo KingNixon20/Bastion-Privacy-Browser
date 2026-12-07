@@ -38,11 +38,13 @@ jobs:
           TAG_NAME="${TAG_NAME//\//-}"
           echo "tag_name=$TAG_NAME" >> "$GITHUB_OUTPUT"
 
-      - name: Rename APK with version number
+      - name: Name APK with version and date
         id: apk
         run: |
           APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          NEW_NAME="app-${{ steps.meta.outputs.tag_name }}-unsigned.apk"
+          VERSION=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts | head -1)
+          BUILD_DATE=$(date -u +%Y-%m-%d)
+          NEW_NAME="Bastion A1_${VERSION}_${BUILD_DATE}.apk"
           cp "$APK_PATH" "$NEW_NAME"
           echo "file_path=$NEW_NAME" >> "$GITHUB_OUTPUT"
 
