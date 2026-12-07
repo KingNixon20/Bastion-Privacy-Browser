@@ -24,7 +24,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build unsigned release APK
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleRelease --no-configuration-cache
 
       - name: Extract version and tag name
         id: meta
