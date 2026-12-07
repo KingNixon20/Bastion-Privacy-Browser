@@ -29,16 +29,20 @@ jobs:
       - name: Extract version and tag name
         id: meta
         run: |
-          TAG_NAME="${GITHUB_REF#refs/tags/}"
-          VERSION="${TAG_NAME#v}"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG_NAME="${GITHUB_REF#refs/tags/}"
+          else
+            # Branch pushes get a unique per-commit tag (GITHUB_REF_NAME may contain '/').
+            TAG_NAME="${GITHUB_REF_NAME}-${GITHUB_SHA::7}"
+          fi
+          TAG_NAME="${TAG_NAME//\//-}"
           echo "tag_name=$TAG_NAME" >> "$GITHUB_OUTPUT"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Rename APK with version number
         id: apk
         run: |
           APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          NEW_NAME="app-v${{ steps.meta.outputs.version }}-unsigned.apk"
+          NEW_NAME="app-${{ steps.meta.outputs.tag_name }}-unsigned.apk"
           cp "$APK_PATH" "$NEW_NAME"
           echo "file_path=$NEW_NAME" >> "$GITHUB_OUTPUT"
 
