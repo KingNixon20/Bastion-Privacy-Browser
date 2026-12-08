@@ -28,6 +28,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -275,6 +276,10 @@ fun VaultScreen(
                     }
                 }
                 2 -> {
+                    val adsRuleCount = filterRules.count { it.category == "Ads" }
+                    val trackerRuleCount = filterRules.count { it.category == "Trackers" }
+                    val adsEnabled = filterRules.filter { it.category == "Ads" }.all { it.isEnabled }
+                    val trackersEnabled = filterRules.filter { it.category == "Trackers" }.all { it.isEnabled }
                     LazyColumn(
                         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 84.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -300,6 +305,31 @@ fun VaultScreen(
                                         text = "Embedded + custom filter rules run locally inside Chromium's request pipeline with zero external list fetches.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
+                        }
+                        item {
+                            Surface(
+                                color = MaterialTheme.colorScheme.surface,
+                                shape = RoundedCornerShape(14.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f), RoundedCornerShape(14.dp))
+                            ) {
+                                Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp)) {
+                                    MasterRuleToggleRow(
+                                        label = "Ads",
+                                        ruleCount = adsRuleCount,
+                                        enabled = adsEnabled,
+                                        onEnabledChange = { viewModel.setFilterRulesEnabledByCategory("Ads", it) }
+                                    )
+                                    HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                                    MasterRuleToggleRow(
+                                        label = "Trackers",
+                                        ruleCount = trackerRuleCount,
+                                        enabled = trackersEnabled,
+                                        onEnabledChange = { viewModel.setFilterRulesEnabledByCategory("Trackers", it) }
                                     )
                                 }
                             }
@@ -468,6 +498,36 @@ private fun VaultEmptyState(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 6.dp)
+        )
+    }
+}
+
+@Composable
+private fun MasterRuleToggleRow(
+    label: String,
+    ruleCount: Int,
+    enabled: Boolean,
+    onEnabledChange: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(label, style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = "$ruleCount rule${if (ruleCount == 1) "" else "s"}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Switch(
+            checked = enabled,
+            onCheckedChange = onEnabledChange,
+            colors = SwitchDefaults.colors(checkedTrackColor = MaterialTheme.colorScheme.primary)
         )
     }
 }

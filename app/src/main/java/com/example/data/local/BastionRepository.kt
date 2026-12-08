@@ -97,6 +97,9 @@ class BastionRepository(
 
     suspend fun setFilterRuleEnabled(id: Long, enabled: Boolean) = dao.setFilterRuleEnabled(id, enabled)
 
+    suspend fun setFilterRulesEnabledByCategory(category: String, enabled: Boolean) =
+        dao.setFilterRulesEnabledByCategory(category, enabled)
+
     suspend fun deleteFilterRule(id: Long) = dao.deleteFilterRuleById(id)
 
     suspend fun burnLocalDatabase(clearBookmarksToo: Boolean) {

@@ -397,6 +397,10 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch { repository.setFilterRuleEnabled(id, enabled) }
     }
 
+    fun setFilterRulesEnabledByCategory(category: String, enabled: Boolean) {
+        viewModelScope.launch { repository.setFilterRulesEnabledByCategory(category, enabled) }
+    }
+
     fun deleteFilterRule(id: Long) {
         viewModelScope.launch { repository.deleteFilterRule(id) }
     }

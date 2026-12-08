@@ -70,6 +70,9 @@ interface BastionDao {
     @Query("UPDATE filter_rules SET isEnabled = :enabled WHERE id = :id")
     suspend fun setFilterRuleEnabled(id: Long, enabled: Boolean)
 
+    @Query("UPDATE filter_rules SET isEnabled = :enabled WHERE category = :category")
+    suspend fun setFilterRulesEnabledByCategory(category: String, enabled: Boolean)
+
     @Query("DELETE FROM filter_rules WHERE id = :id")
     suspend fun deleteFilterRuleById(id: Long)
 
