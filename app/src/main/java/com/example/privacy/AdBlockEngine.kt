@@ -45,8 +45,7 @@ class AdBlockEngine {
 
     fun evaluate(requestUrl: String, pageHost: String?): BlockMatch? {
         val rules = compiledRef.get()
-        val parsed = runCatching { Uri.parse(requestUrl) }.getOrNull()
-        val host = parsed?.host?.lowercase()?.trimEnd('.') ?: ""
+        val host = runCatching { Uri.parse(requestUrl).host?.lowercase()?.trimEnd('.') }.getOrNull().orEmpty()
         val lowerUrl = requestUrl.lowercase()
 
         if (host.isNotEmpty()) {
